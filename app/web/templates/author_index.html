@@ -2592,6 +2592,12 @@
       }
     }
 
+    // The forms stay in the page while someone is logged in, so don't leave passwords in them
+    function clearAuthForms() {
+      document.getElementById('form-login').reset();
+      document.getElementById('form-register').reset();
+    }
+
     async function doLogin() {
       const username = document.getElementById('login-username').value.trim();
       const password = document.getElementById('login-password').value.trim();
@@ -2628,6 +2634,7 @@
         localStorage.setItem('auth_token', data.token);
         localStorage.setItem('auth_username', data.username);
         localStorage.setItem('auth_is_admin', data.is_admin ? 'true' : 'false');
+        clearAuthForms();
         showToast("Logged in successfully!");
         checkAuth();
         switchView('explorer');
@@ -2684,9 +2691,8 @@
           successEl.textContent = "Registration successful! You can now log in.";
           successEl.style.display = 'block';
         }
+        clearAuthForms();
         document.getElementById('login-username').value = username;
-        document.getElementById('login-password').value = '';
-        document.getElementById('reg-password').value = '';
         switchAuthView('login');
       } catch (err) {
         if (err.name === 'TypeError' && err.message.toLowerCase().includes('fetch')) {
@@ -3053,8 +3059,10 @@
       document.getElementById('sections-list').innerHTML = '';
       document.getElementById('documents-grid').innerHTML = '';
       
+      clearAuthForms();
       showToast("Logged out successfully");
       checkAuth();
+      switchAuthView('login');
     }
 
     function initTheme() {
