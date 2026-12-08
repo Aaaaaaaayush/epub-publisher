@@ -10,3 +10,18 @@ __pycache__/
 reproduced.epub
 test.epub
 *.docx
+
+.ai_key_secret
+Lets Encrypt Keys/
+*.pem
+*.key
+*.db-shm
+*.db-wal
+
+# Kept out of the public repository: server details, book content and one-off scripts
+/deploy/
+/epub-publisher.*
+/add-in/
+/blueprints/*
+!/blueprints/generate_blueprints.py
+/app/web/templates/author_index_remote_current.html

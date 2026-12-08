@@ -1,6 +1,39 @@
 # Semantic EPUB Digital Publisher
 
-A fully automated, portable pipeline to convert styled Word documents (`.docx`) into premium, interactive, beautifully styled EPUB3 textbooks.
+Two tools for making textbooks:
+
+* **Publishing pipeline**: converts styled Word documents (`.docx`) into interactive, styled EPUB3 textbooks.
+* **Authoring CMS**: a web editor where several authors write a textbook from its syllabus, and an admin reviews and exports it.
+
+> There is no public demo, because the production site holds unpublished books and needs a login. You can run everything on your own computer with the steps below.
+
+---
+
+## ✍️ Authoring CMS
+
+```mermaid
+graph LR
+    Syllabus --> Outline[AI outline and section requirements]
+    Outline --> Approve[Admin approves]
+    Approve --> Write[Authors write]
+    Write --> Check[AI checks the section]
+    Check --> Write
+    Check --> Review[Admin review]
+    Review --> Export[EPUB, Word, PDF]
+```
+
+* **Syllabus to book**: upload or paste a syllabus to get modules, chapters and sections, each with its requirements.
+* **Requirements panel**: authors see what to cover, what to leave out, keywords and word count next to the editor.
+* **Check my section**: AI marks each topic as covered, partly covered or missing, and quotes the author's own text as proof. It never changes the text.
+* **Rich editor**: textbook boxes, tables, equations and images, with autosave and a preview.
+* **Teamwork**: book access and module assignments per author, deadlines, submissions and review notes.
+* **Personal AI keys**: each user adds their own Groq or OpenRouter key, which is stored encrypted.
+
+### Run it
+1. Double-click **`run_author_web.bat`**. It opens `http://127.0.0.1:8080`.
+2. On the first start, the console window shows a generated password for the `admin` user. To choose your own, set the `ADMIN_PASSWORD` environment variable before the first start.
+
+PDF export also needs [WeasyPrint's system libraries](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html). Everything else works without them.
 
 ---
 
@@ -23,7 +56,7 @@ graph TD
 
 ---
 
-## 🚀 How to Run the Program
+## 🚀 How to Run the Pipeline
 
 I have provided two self-contained batch launcher scripts to run the program without needing any terminal command experience.
 
@@ -86,8 +119,8 @@ The entire project is designed to be **100% portable**. To share it:
 ## 🛠️ Tech Stack & Requirements
 
 * **Language**: Python 3.8+ (Cross-compatible with legacy environments using `__future__.annotations`)
-* **Libraries**: python-docx, EbookLib, BeautifulSoup4, SQLAlchemy
+* **Libraries**: python-docx, EbookLib, BeautifulSoup4, SQLAlchemy, WeasyPrint, Pillow, cryptography
 * **Framework**: FastAPI, Uvicorn (async production web server)
 * **Databases**: SQLite (easily pluggable to PostgreSQL for production)
-* **Frontend**: HTML5, Vanilla CSS3 (Glassmorphic dark-theme SPA)
+* **Frontend**: HTML5, Vanilla CSS3 and JavaScript, TinyMCE, KaTeX, DOMPurify
 * **Production Gateway**: Nginx Reverse Proxy (Port 80/443 redirection)
