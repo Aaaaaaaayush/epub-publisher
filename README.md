@@ -5,7 +5,7 @@ Two tools for making textbooks:
 * **Publishing pipeline**: converts styled Word documents (`.docx`) into interactive, styled EPUB3 textbooks.
 * **Authoring CMS**: a web editor where several authors write a textbook from its syllabus, and an admin reviews and exports it.
 
-> There is no public demo, because the production site holds unpublished books and needs a login. You can run everything on your own computer with the steps below.
+> There is no public demo, because the production site holds unpublished books and needs a login. See the [screenshots](#screenshots), or run everything on your own computer with the steps below.
 
 ---
 
@@ -28,6 +28,21 @@ graph LR
 * **Rich editor**: textbook boxes, tables, equations and images, with autosave and a preview.
 * **Teamwork**: book access and module assignments per author, deadlines, submissions and review notes.
 * **Personal AI keys**: each user adds their own Groq or OpenRouter key, which is stored encrypted.
+
+### Screenshots
+All books, names and AI results shown here are made up.
+
+**Writing a section, with its requirements and AI check**
+![Editor with the requirements panel and AI check results](docs/screenshots/editor.png)
+
+**Book list**
+![Three books with their status, deadline and feedback](docs/screenshots/books.png)
+
+**Setting the requirements (admin)**
+![Form for editing what a section should cover](docs/screenshots/requirements.png)
+
+**Checks for the whole book (admin)**
+![Table with the latest AI check of every section](docs/screenshots/checks.png)
 
 ### Run it
 1. Double-click **`run_author_web.bat`**. It opens `http://127.0.0.1:8080`.
